@@ -1,12 +1,25 @@
-main {
-  gap: 24px;
+/* base.css の .stack の gap より優先させるため、main.stack で指定する。 */
+main.stack {
+  gap: 16px;
   max-width: 880px;
   margin: 0 auto;
   padding: 24px;
 }
 
+h1 {
+  font-size: 20px;
+}
+
+/* セクションの区切りが分かるように、セクションごとに枠で囲む。 */
 section {
   align-self: stretch;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+section h2 {
+  font-size: 15px;
 }
 
 table {
