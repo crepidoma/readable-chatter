@@ -8,9 +8,10 @@ const ACTIVE_PAGE_SELECTOR = '.oneContent.active';
 const HIDE_SIDEBAR_ATTRIBUTE = 'data-readable-chatter-hide-sidebar';
 // style.css で隠す右側の列。
 const SIDEBAR_SELECTOR = '.row-main > .region-sidebar-right';
-// 取引先などのレコードページでは、フィードが右側の列(「Chatter」タブ)にあることがある。
+// カスタムオブジェクトなどのレコードページでは、フィードが右側の列(「Chatter」タブ)にあることがある。
 // その画面で右側の列を隠すとフィードも見えなくなるので、右側の列は隠さない。
-const FEED_IN_SIDEBAR_SELECTOR = `${SIDEBAR_SELECTOR} .cuf-feed`;
+// :scope を付けて、画面(.oneContent)より外側にある要素とは照合しないようにする。
+const FEED_IN_SIDEBAR_SELECTOR = `:scope ${SIDEBAR_SELECTOR} .cuf-feed`;
 
 // Chatter は長い投稿を省略して描画し、「投稿を展開」のクリックで全文を描き直す。
 // 全文は DOM にないので CSS では表示できず、リンクをクリックする必要がある。
