@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Chrome ウェブストアのガイドに従い、128×128 のアイコンは絵を 96×96 に収め、周囲に 16 px の透明な余白を付ける。絵は icon.svg と同じ。 -->
+  <svg x="16" y="16" width="96" height="96" viewBox="0 0 128 128">
+    <rect width="128" height="128" rx="28" fill="#0b5cab"/>
+    <path d="M30 24h68a12 12 0 0 1 12 12v48a12 12 0 0 1-12 12H60l-22 18V96h-8a12 12 0 0 1-12-12V36a12 12 0 0 1 12-12z" fill="#fff"/>
+    <rect x="32" y="40" width="64" height="10" rx="5" fill="#0b5cab"/>
+    <rect x="32" y="56" width="64" height="10" rx="5" fill="#0b5cab"/>
+    <rect x="32" y="72" width="40" height="10" rx="5" fill="#0b5cab"/>
+  </svg>
+</svg>

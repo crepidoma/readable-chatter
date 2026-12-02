@@ -42,6 +42,7 @@ Node.js 24 以降と pnpm を使う。
 | `hooks/`、`components/` | ポップアップと設定ページで共有する React のフックとコンポーネント |
 | `locales/` | 表示する文言(`en.yml` が既定、`ja.yml`)。拡張機能の名前と説明もここにある |
 | `assets/icon.svg` | アイコンの元の画像。ビルド時に各サイズの PNG を生成する |
+| `assets/icon-128.svg` | 128×128 のアイコンの元の画像。ストアのガイドに従い、`icon.svg` と同じ絵に 16 px の余白を付けている |
 
 content script は 2 つとも `registration: 'runtime'` で、マニフェストには書かない。WXT はこの場合 `matches` を必須の `host_permissions` に追加するので、`wxt.config.ts` のフックで取り除いている。
 

@@ -30,5 +30,7 @@ export default defineConfig({
   },
   sizedIcons: {
     baseIconPath: './assets/icon.svg',
+    // ストアに表示する 128×128 のアイコンだけ、ガイドに従って余白を付けた画像を使う。
+    overrides: { 128: './assets/icon-128.svg' },
   },
 });
