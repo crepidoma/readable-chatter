@@ -37,7 +37,7 @@ Node.js 24 以降と pnpm を使う。
 | `entrypoints/chatter-tweaks.content/` | 投稿の自動展開と右側の列の非表示を行う content script(isolated world) |
 | `entrypoints/chatter-focus.content.ts` | 自動展開した後に Chatter が投稿へフォーカスを移さないようにする content script(main world) |
 | `entrypoints/popup/` | ポップアップ。今開いている画面に関する操作だけを置く |
-| `entrypoints/options/` | 設定ページ。有効にした組織と登録した画面の一覧を管理する |
+| `entrypoints/options/` | 設定ページ。有効にした組織と登録した画面の一覧を管理し、設定をエクスポート、インポートする |
 | `utils/` | URL の判定などの純粋な処理と、設定の保存(`vault.ts`) |
 | `hooks/`、`components/` | ポップアップと設定ページで共有する React のフックとコンポーネント |
 | `locales/` | 表示する文言(`en.yml` が既定、`ja.yml`)。拡張機能の名前と説明もここにある |
