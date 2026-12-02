@@ -43,6 +43,5 @@ options:
   columnOrg: Org
   selectAll: Select all
   selectEntry: Select $1
-  open: Open
   remove: Remove
   removeSelected: Unregister selected pages ($1)

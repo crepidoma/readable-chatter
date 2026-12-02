@@ -43,6 +43,5 @@ options:
   columnOrg: 組織
   selectAll: すべて選択
   selectEntry: $1 を選択
-  open: 開く
   remove: 解除
   removeSelected: 選択した画面の登録を解除する($1 件)
