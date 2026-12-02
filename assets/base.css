@@ -53,11 +53,6 @@ button.primary {
   color: var(--accent-fg);
 }
 
-button.small {
-  padding: 0 8px;
-  flex-shrink: 0;
-}
-
 button.link {
   padding: 0;
   border: 0;
