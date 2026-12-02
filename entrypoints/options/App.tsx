@@ -160,14 +160,16 @@ function PendingOrgs({ origins, entries }: { origins: string[]; entries: PageSco
   return (
     <div className="notice stack">
       <p>{i18n.t('options.pendingOrgsDescription')}</p>
-      {hosts.map((host) => (
-        <div key={host} className="check">
-          <span>{host}</span>
-          <button type="button" className="primary" onClick={() => void enable(host)}>
-            {i18n.t('options.enableOrg')}
-          </button>
-        </div>
-      ))}
+      <ul className="pending-orgs">
+        {hosts.map((host) => (
+          <li key={host}>
+            <span>{host}</span>
+            <button type="button" onClick={() => void enable(host)}>
+              {i18n.t('options.enableOrg')}
+            </button>
+          </li>
+        ))}
+      </ul>
       {denied && <p className="error">{i18n.t('options.enableOrgDenied')}</p>}
     </div>
   );

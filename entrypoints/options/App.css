@@ -64,3 +64,18 @@ button:disabled {
 .notice {
   align-self: stretch;
 }
+
+/* 組織の表の「無効にする」と同じく、ボタンを行の右端に置く。 */
+.pending-orgs {
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pending-orgs li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
