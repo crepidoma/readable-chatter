@@ -45,7 +45,8 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+/* 押せないボタンは、カーソルを合わせても押せるように見せない。 */
+button:hover:not(:disabled) {
   border-color: var(--accent);
 }
 
