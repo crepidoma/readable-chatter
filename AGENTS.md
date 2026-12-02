@@ -51,7 +51,7 @@ content script は 2 つとも `registration: 'runtime'` で、マニフェス�
 補正は Salesforce の DOM の構成に依存している。Salesforce のリリースで変わることがあるので、変更するときは実際の画面で確認する。
 
 - Lightning は前に開いた画面も DOM に残し、画面ごとに `.oneContent` の要素を持つ。表示中の画面には `.active` が付く。
-- 画面遷移ではページを読み込み直さない。WXT の `wxt:locationchange` は Navigation API の `navigate` イベントから、URL が切り替わる前に発火する。そのため、`location.href` ではなく `event.newUrl` を使う。
+- 画面遷移ではページを読み込み直さない(Navigation API の `navigate` イベントの `destination.sameDocument` が true)。`navigate` イベントは URL が切り替わる前に発火するので、`location.href` ではなく `event.destination.url` を使う。WXT の `wxt:locationchange` は、ダウンロードのリンクのようにページが切り替わらない移動でも発火するので使わない。
 - URL が変わった時点では、移動前の画面がまだ `.active` のまま。補正する画面は、フィードの要素のクラス `qe-subject-id-<18 桁の ID>` で特定する(`utils/record-url.ts` の `feedSelectorForRecord`)。
 - グループとトピックのレコードページは、どちらも `.row-main` の中に `.region-main` と `.region-sidebar-right` を並べる構成。
 - 「投稿を展開」は `a.cuf-more`。省略していない投稿とコメントのリンクには `.hidden` が付く。全文はクリックするまで DOM にないので、CSS だけでは展開できない。
