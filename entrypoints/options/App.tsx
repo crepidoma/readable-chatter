@@ -99,11 +99,11 @@ function OrgsTable({ origins }: { origins: string[] }) {
 
 function EntriesTable({ scope }: { scope: PageScope }) {
   const { entries } = scope;
-  const selection = useRowSelection(entries.map((entry) => entry.recordId));
+  const selection = useRowSelection(entries.map(pageScopeEntryKey));
 
-  const remove = (recordIds: string[]) => {
-    const removing = new Set(recordIds);
-    void vault.pageScope.setValue({ ...scope, entries: entries.filter((entry) => !removing.has(entry.recordId)) });
+  const remove = (keys: string[]) => {
+    const removing = new Set(keys);
+    void vault.pageScope.setValue({ ...scope, entries: entries.filter((entry) => !removing.has(pageScopeEntryKey(entry))) });
     selection.clear();
   };
 
@@ -124,8 +124,8 @@ function EntriesTable({ scope }: { scope: PageScope }) {
       onBulkAction={remove}
     >
       {entries.map((entry) => (
-        <tr key={entry.recordId}>
-          <SelectCell selection={selection} id={entry.recordId} label={entry.label} />
+        <tr key={pageScopeEntryKey(entry)}>
+          <SelectCell selection={selection} id={pageScopeEntryKey(entry)} label={entry.label} />
           <td>
             <a href={recordPageUrl(entry.host, entry.recordId)} target="_blank" rel="noreferrer">
               {entry.label}
@@ -134,7 +134,7 @@ function EntriesTable({ scope }: { scope: PageScope }) {
           <td>{i18n.t(`common.kind.${recordKind(entry.recordId)}`)}</td>
           <td className="hint">{entry.host}</td>
           <td className="actions">
-            <button type="button" onClick={() => remove([entry.recordId])}>
+            <button type="button" onClick={() => remove([pageScopeEntryKey(entry)])}>
               {i18n.t('options.remove')}
             </button>
           </td>

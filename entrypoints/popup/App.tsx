@@ -59,7 +59,8 @@ type PageSectionProps = {
 function PageSection({ tab, url, scope }: PageSectionProps) {
   const recordId = extractRecordId(url);
   const host = new URL(url).hostname;
-  const listed = isListedPage(url, scope.entries);
+  const listedEntry = findListedEntry(url, scope.entries);
+  const listed = listedEntry !== undefined;
   const applied = isPageInScope(url, scope);
 
   const toggle = () => {
@@ -67,7 +68,7 @@ function PageSection({ tab, url, scope }: PageSectionProps) {
       return;
     }
     const entries = listed
-      ? scope.entries.filter((entry) => !isSameRecordId(entry.recordId, recordId))
+      ? scope.entries.filter((entry) => entry !== listedEntry)
       : [...scope.entries, { recordId, label: pageLabelFromTitle(tab.title ?? '') || recordId, host }];
     void vault.pageScope.setValue({ ...scope, entries });
   };

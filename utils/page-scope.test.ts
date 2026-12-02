@@ -39,6 +39,13 @@ describe('isPageInScope', () => {
     const scope: PageScope = { mode: 'allow', entries: [{ recordId: '0F9000000000001', label: 'グループ', host: 'example.lightning.force.com' }] };
     assert.equal(isPageInScope(LISTED_URL, scope), true);
   });
+
+  it('同じレコード ID でも、登録した組織と違う組織の画面は登録した画面とみなさない', () => {
+    // Full sandbox などは本番のレコードを ID ごとコピーするので、同じ ID の画面がほかの組織にもある。
+    const sandboxUrl = 'https://example--full.sandbox.lightning.force.com/lightning/r/CollaborationGroup/0F9000000000001AAA/view';
+    assert.equal(isPageInScope(sandboxUrl, { mode: 'allow', entries }), false);
+    assert.equal(isPageInScope(sandboxUrl, { mode: 'deny', entries }), true);
+  });
 });
 
 describe('pageLabelFromTitle', () => {

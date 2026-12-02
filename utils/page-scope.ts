@@ -10,9 +10,17 @@ export type PageScopeEntry = {
   recordId: string;
   /** 画面の名前。登録したときのタブのタイトルから作る。 */
   label: string;
-  /** 画面の URL を作るための、組織の Lightning のホスト名。 */
+  /**
+   * 登録した組織の Lightning のホスト名。
+   * Full sandbox などは本番のレコードを ID ごとコピーするので、同じレコード ID でも組織が違えば別の画面として扱う。
+   */
   host: string;
 };
+
+/** 登録した画面を一意に指すキー。 */
+export function pageScopeEntryKey(entry: PageScopeEntry): string {
+  return `${entry.host}/${entry.recordId}`;
+}
 
 // Lightning のタブのタイトルは「<レコード名> | <オブジェクト名> | Salesforce」の形。
 // オブジェクト名(「トピック」など)は表示の言語で変わる。グループの画面だけは「<レコード名> | Salesforce」の形になる。
@@ -37,9 +45,18 @@ export type PageScope = {
   entries: PageScopeEntry[];
 };
 
-export function isListedPage(url: string, entries: readonly PageScopeEntry[]): boolean {
+/** 登録した画面のうち、この URL の画面に当たるもの。 */
+export function findListedEntry(url: string, entries: readonly PageScopeEntry[]): PageScopeEntry | undefined {
   const recordId = extractRecordId(url);
-  return recordId !== undefined && entries.some((entry) => isSameRecordId(entry.recordId, recordId));
+  if (recordId === undefined) {
+    return undefined;
+  }
+  const { hostname } = new URL(url);
+  return entries.find((entry) => entry.host === hostname && isSameRecordId(entry.recordId, recordId));
+}
+
+export function isListedPage(url: string, entries: readonly PageScopeEntry[]): boolean {
+  return findListedEntry(url, entries) !== undefined;
 }
 
 /** Chatter 画面の補正を、この URL の画面に適用するかを判定する。 */
