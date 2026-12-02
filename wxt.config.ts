@@ -1,0 +1,33 @@
+import { defineConfig } from 'wxt';
+
+const LIGHTNING_HOSTS = 'https://*.lightning.force.com/*';
+
+// See https://wxt.dev/api/config.html
+export default defineConfig({
+  modules: ['@wxt-dev/module-react', '@wxt-dev/i18n/module', '@crepidoma/wxt-sized-icons'],
+  manifest: {
+    name: '__MSG_extName__',
+    description: '__MSG_extDescription__',
+    default_locale: 'en',
+    // scripting: 利用者が許可した組織にだけ content script を登録するため。
+    permissions: ['storage', 'scripting'],
+    // インストール時にはホスト権限を要求せず、利用者が組織ごとに許可する。
+    optional_host_permissions: [LIGHTNING_HOSTS],
+  },
+  hooks: {
+    // registration: 'runtime' の content script の matches を、WXT は必須の host_permissions に追加する。
+    // 組織ごとに許可を求める方針なので、optional_host_permissions にあるものは host_permissions から外す。
+    'build:manifestGenerated': (_wxt, manifest) => {
+      const optional = new Set(manifest.optional_host_permissions ?? []);
+      const required = (manifest.host_permissions ?? []).filter((pattern: string) => !optional.has(pattern));
+      if (required.length > 0) {
+        manifest.host_permissions = required;
+      } else {
+        delete manifest.host_permissions;
+      }
+    },
+  },
+  sizedIcons: {
+    baseIconPath: './assets/icon.svg',
+  },
+});

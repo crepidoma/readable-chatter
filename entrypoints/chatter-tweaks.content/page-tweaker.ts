@@ -1,0 +1,94 @@
+// Lightning は前に開いた画面も DOM に残し、画面ごとに .oneContent の要素を持つ。表示中の画面には .active が付く。
+// URL が変わった時点では、まだ移動前の画面が .active のままなので、.active だけでは補正する画面を決められない。
+// レコードページでは、URL のレコードのフィードを含む画面を補正の対象にする。
+const PAGE_SELECTOR = '.oneContent';
+const ACTIVE_PAGE_SELECTOR = '.oneContent.active';
+
+// style.css で、この属性を付けた画面の右側の列を隠す。
+const HIDE_SIDEBAR_ATTRIBUTE = 'data-readable-chatter-hide-sidebar';
+
+// Chatter は長い投稿を省略して描画し、「投稿を展開」のクリックで全文を描き直す。
+// 全文は DOM にないので CSS では表示できず、リンクをクリックする必要がある。
+// 省略していない投稿とコメントにもリンクはあり、そちらには .hidden が付く。
+const MORE_LINK_SELECTOR = 'a.cuf-more:not(.hidden)';
+
+export type PageTweaks = {
+  /** URL のレコード ID。レコードページ以外では undefined。 */
+  recordId: string | undefined;
+  autoExpand: boolean;
+  hideSidebar: boolean;
+};
+
+export type PageTweaker = {
+  update(tweaks: PageTweaks): void;
+  dispose(): void;
+};
+
+export function createPageTweaker(): PageTweaker {
+  let tweaks: PageTweaks = { recordId: undefined, autoExpand: false, hideSidebar: false };
+  // クリックしても描き直されずにリンクが残った場合に、同じリンクを何度もクリックしないようにする。
+  const clicked = new WeakSet<Element>();
+  let frameRequested = false;
+
+  const targetPages = (): Element[] => {
+    if (tweaks.recordId === undefined) {
+      return [...document.querySelectorAll(ACTIVE_PAGE_SELECTOR)];
+    }
+    const feedSelector = feedSelectorForRecord(tweaks.recordId);
+    return [...document.querySelectorAll(PAGE_SELECTOR)].filter((page) => page.querySelector(feedSelector) !== null);
+  };
+
+  const sync = () => {
+    frameRequested = false;
+    const pages = tweaks.autoExpand || tweaks.hideSidebar ? targetPages() : [];
+
+    for (const page of document.querySelectorAll(`[${HIDE_SIDEBAR_ATTRIBUTE}]`)) {
+      if (!tweaks.hideSidebar || !pages.includes(page)) {
+        page.removeAttribute(HIDE_SIDEBAR_ATTRIBUTE);
+      }
+    }
+    if (tweaks.hideSidebar) {
+      for (const page of pages) {
+        page.setAttribute(HIDE_SIDEBAR_ATTRIBUTE, '');
+      }
+    }
+
+    if (tweaks.autoExpand) {
+      for (const page of pages) {
+        for (const link of page.querySelectorAll<HTMLAnchorElement>(MORE_LINK_SELECTOR)) {
+          if (!clicked.has(link)) {
+            clicked.add(link);
+            // 展開した後のフォーカスでスクロールしないように、chatter-focus.content.ts に伝える。
+            document.documentElement.setAttribute(AUTO_EXPANDED_AT_ATTRIBUTE, String(Date.now()));
+            link.click();
+          }
+        }
+      }
+    }
+  };
+
+  // 画面の描画や、スクロールによるフィードの追加読み込みのたびに補正し直す。
+  // DOM の変化は短時間に大量に起きるため、1 フレームに 1 回にまとめる。
+  const observer = new MutationObserver(() => {
+    if (!frameRequested) {
+      frameRequested = true;
+      requestAnimationFrame(sync);
+    }
+  });
+
+  return {
+    update(next) {
+      tweaks = next;
+      observer.disconnect();
+      if (tweaks.autoExpand || tweaks.hideSidebar) {
+        observer.observe(document.body, { childList: true, subtree: true });
+      }
+      sync();
+    },
+    dispose() {
+      observer.disconnect();
+      tweaks = { recordId: undefined, autoExpand: false, hideSidebar: false };
+      sync();
+    },
+  };
+}
