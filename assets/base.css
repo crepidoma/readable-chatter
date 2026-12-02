@@ -10,7 +10,7 @@
 
   color-scheme: light dark;
   font-family: system-ui, sans-serif;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.5;
   color: var(--fg);
   background-color: var(--bg);
@@ -31,6 +31,8 @@
 
 body {
   margin: 0;
+  /* Chrome は拡張機能のページに body の文字を 75% にする CSS を注入するので、:root の大きさに戻す。 */
+  font-size: inherit;
 }
 
 button {
