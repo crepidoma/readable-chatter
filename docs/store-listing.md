@@ -6,7 +6,7 @@ Chrome ウェブストアのデベロッパー ダッシュボードに入力す
 
 - 名前: Readable Chatter(`locales/*.yml` の `extName`)
 - 概要: `locales/*.yml` の `extDescription`(132 文字以内)
-- カテゴリ: 仕事効率化
+- カテゴリ: Workflow & Planning
 - 言語: 英語(既定)、日本語
 
 ### 説明(日本語)
@@ -79,6 +79,27 @@ Makes Chatter feeds in Salesforce Lightning Experience easier to read by automat
 
 収集するデータ: なし。
 設定はブラウザーの `chrome.storage.local` にだけ保存し、外部に送信しない。
+
+### プライバシーポリシー
+
+公開した GitHub のリポジトリの [PRIVACY.md](../PRIVACY.md) の URL を入力する。
+ストアの [User Data FAQ](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq) では、利用者の情報を扱う拡張機能は、端末の中にだけ保存する場合もポリシーを公開する必要がある。
+
+## テスト手順
+
+審査担当者が Salesforce の組織を持っていなくても試せるように、無料の Developer Edition の組織を使う手順を書く。認証情報は渡さない。
+
+```text
+This extension works only in Salesforce Lightning Experience. You can test it with a free Salesforce Developer Edition org.
+
+1. Sign up for a Developer Edition org at https://developer.salesforce.com/signup and log in.
+2. In Lightning Experience, open the App Launcher, open Groups, and create a group (any name).
+3. In the group, post a message long enough that Chatter shortens it and shows "Expand Post".
+4. On the group page, click the extension icon, click "Enable for this org", allow the permission, and then click "Reload".
+5. Click the extension icon again and click "Apply to this page".
+6. The long post is expanded automatically, and the right column (group details, files, members) is hidden so the feed is shown at full width.
+7. Open "Open settings" from the popup to see the enabled orgs and registered pages, and to turn each tweak on or off.
+```
 
 ## 公開設定
 
