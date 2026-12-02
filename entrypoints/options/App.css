@@ -47,3 +47,7 @@ button:disabled {
 .table-wrapper table {
   align-self: stretch;
 }
+
+.notice {
+  align-self: stretch;
+}

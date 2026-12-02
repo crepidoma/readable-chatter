@@ -144,6 +144,131 @@ function EntriesTable({ scope }: { scope: PageScope }) {
   );
 }
 
+/** 登録した画面があるのに、まだ有効にしていない組織。インポートした設定の組織を、ここから有効にできる。 */
+function PendingOrgs({ origins, entries }: { origins: string[]; entries: PageScopeEntry[] }) {
+  const [denied, setDenied] = useState(false);
+  const hosts = [...new Set(entries.map((entry) => entry.host))].filter((host) => !origins.includes(originPatternForHost(host)));
+
+  // 権限の確認は利用者の操作から求める必要があるので、ボタンのクリックで呼ぶ。
+  const enable = async (host: string) => {
+    setDenied(!(await browser.permissions.request({ origins: [originPatternForHost(host)] })));
+  };
+
+  if (hosts.length === 0) {
+    return null;
+  }
+  return (
+    <div className="notice stack">
+      <p>{i18n.t('options.pendingOrgsDescription')}</p>
+      {hosts.map((host) => (
+        <div key={host} className="check">
+          <span>{host}</span>
+          <button type="button" className="primary" onClick={() => void enable(host)}>
+            {i18n.t('options.enableOrg')}
+          </button>
+        </div>
+      ))}
+      {denied && <p className="error">{i18n.t('options.enableOrgDenied')}</p>}
+    </div>
+  );
+}
+
+type TransferStatus = { kind: 'done' | 'error'; message: string };
+
+/** 設定をファイルにエクスポートし、ファイルからインポートする。インポートすると、今の設定は置き換わる。 */
+function SettingsTransfer({ tweaks, scope }: { tweaks: ChatterTweaks; scope: PageScope }) {
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [pending, setPending] = useState<{ fileName: string; settings: Settings }>();
+  const [status, setStatus] = useState<TransferStatus>();
+
+  const exportSettings = () => {
+    const blob = new Blob([serializeSettings({ chatterTweaks: tweaks, pageScope: scope })], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = SETTINGS_FILE_NAME;
+    link.click();
+    // ダウンロードが始まる前に URL を無効にしないように、クリックの処理が終わってから解放する。
+    setTimeout(() => URL.revokeObjectURL(url));
+  };
+
+  const readFile = async (file: File) => {
+    setPending(undefined);
+    setStatus(undefined);
+    let text: string;
+    try {
+      text = await file.text();
+    } catch (error) {
+      console.error('Failed to read the settings file.', error);
+      setStatus({ kind: 'error', message: i18n.t('options.importFailed') });
+      return;
+    }
+    const result = parseSettings(text);
+    if (!result.ok) {
+      const message = result.error === 'unsupportedVersion' ? i18n.t('options.importUnsupportedVersion') : i18n.t('options.importInvalid');
+      setStatus({ kind: 'error', message });
+      return;
+    }
+    setPending({ fileName: file.name, settings: result.settings });
+  };
+
+  const importSettings = async (settings: Settings) => {
+    setPending(undefined);
+    try {
+      await Promise.all([vault.chatterTweaks.setValue(settings.chatterTweaks), vault.pageScope.setValue(settings.pageScope)]);
+      setStatus({ kind: 'done', message: i18n.t('options.importDone') });
+    } catch (error) {
+      console.error('Failed to save the imported settings.', error);
+      setStatus({ kind: 'error', message: i18n.t('options.importFailed') });
+    }
+  };
+
+  return (
+    <div className="stack">
+      <div className="check">
+        <button type="button" onClick={exportSettings}>
+          {i18n.t('options.exportSettings')}
+        </button>
+        <button type="button" onClick={() => fileInput.current?.click()}>
+          {i18n.t('options.importSettings')}
+        </button>
+        <input
+          ref={fileInput}
+          type="file"
+          accept=".json,application/json"
+          hidden
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            // 同じファイルを選び直しても change が発火するように、選択を空にする。
+            event.target.value = '';
+            if (file !== undefined) {
+              void readFile(file);
+            }
+          }}
+        />
+      </div>
+      {pending !== undefined && (
+        <div className="notice stack">
+          <p>{i18n.t('options.importConfirm', [pending.fileName, String(pending.settings.pageScope.entries.length)])}</p>
+          <div className="check">
+            <button type="button" className="primary" onClick={() => void importSettings(pending.settings)}>
+              {i18n.t('options.importApply')}
+            </button>
+            <button type="button" onClick={() => setPending(undefined)}>
+              {i18n.t('options.importCancel')}
+            </button>
+          </div>
+        </div>
+      )}
+      {status !== undefined && (
+        <p className={status.kind === 'error' ? 'error' : undefined} role={status.kind === 'error' ? 'alert' : 'status'}>
+          {status.message}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function App() {
   const origins = useLightningOrigins();
   const tweaks = useStoredValue(vault.chatterTweaks);
@@ -163,6 +288,7 @@ function App() {
         <h2>{i18n.t('options.orgsHeading')}</h2>
         <p className="hint">{i18n.t('options.orgsDescription')}</p>
         <OrgsTable origins={origins} />
+        <PendingOrgs origins={origins} entries={scope.entries} />
       </section>
 
       <section className="stack">
@@ -188,6 +314,12 @@ function App() {
         <h2>{i18n.t('options.entriesHeading')}</h2>
         <p className="hint">{i18n.t('options.entriesDescription')}</p>
         <EntriesTable scope={scope} />
+      </section>
+
+      <section className="stack">
+        <h2>{i18n.t('options.transferHeading')}</h2>
+        <p className="hint">{i18n.t('options.transferDescription')}</p>
+        <SettingsTransfer tweaks={tweaks} scope={scope} />
       </section>
     </main>
   );

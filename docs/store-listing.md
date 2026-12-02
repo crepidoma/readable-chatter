@@ -19,6 +19,7 @@ Salesforce Lightning Experience の Chatter を読みやすくします。
 
 補正は、利用者が有効にした組織の、登録した画面(グループやトピックなど)にだけ適用します。
 「登録した画面以外のすべてに適用する」方式にも切り替えられます。
+設定をファイルにエクスポートして、ほかの人にインポートしてもらえます。
 
 設定はブラウザーの中にだけ保存し、外部には送信しません。
 
@@ -35,6 +36,7 @@ Makes Chatter in Salesforce Lightning Experience easier to read.
 
 The tweaks apply only to the pages you register (such as groups and topics) in the orgs you enable.
 You can also switch to applying them to all pages except the registered ones.
+You can export the settings to a file and share it with others to import.
 
 Settings are stored only in your browser and are never sent anywhere.
 

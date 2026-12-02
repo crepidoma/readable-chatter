@@ -45,3 +45,17 @@ options:
   selectEntry: $1 を選択
   remove: 解除
   removeSelected: 選択した画面の登録を解除する($1 件)
+  pendingOrgsDescription: 登録した画面に、有効にしていない組織があります。補正を適用するには、組織を有効にしてください。開いている Salesforce の画面は、再読み込みすると反映されます。
+  enableOrg: 有効にする
+  enableOrgDenied: 権限が許可されなかったため、有効にできませんでした。
+  transferHeading: 設定のエクスポートとインポート
+  transferDescription: 設定(補正のオン、オフ、適用する画面、登録した画面)をファイルにエクスポートして、ほかの人に渡せます。インポートすると、今の設定はファイルの内容に置き換わります。
+  exportSettings: エクスポート
+  importSettings: インポート
+  importConfirm: 「$1」の設定をインポートしますか。今の設定は、ファイルの設定(登録した画面 $2 件)に置き換わります。
+  importApply: 設定を置き換える
+  importCancel: キャンセル
+  importDone: 設定をインポートしました。
+  importInvalid: 設定のファイルとして読み込めませんでした。Readable Chatter からエクスポートしたファイルを選んでください。
+  importUnsupportedVersion: このバージョンの Readable Chatter では読み込めない設定のファイルです。拡張機能を更新してから、もう一度試してください。
+  importFailed: 設定をインポートできませんでした。もう一度試してください。

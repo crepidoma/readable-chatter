@@ -45,3 +45,17 @@ options:
   selectEntry: Select $1
   remove: Remove
   removeSelected: Unregister selected pages ($1)
+  pendingOrgsDescription: Registered pages include orgs that are not enabled. Enable them to apply the tweaks. Reload the open Salesforce pages to apply the changes.
+  enableOrg: Enable
+  enableOrgDenied: The permission was not granted, so the org was not enabled.
+  transferHeading: Export and import settings
+  transferDescription: Export the settings (the tweaks, the pages to apply to, and the registered pages) to a file to share them with others. Importing a file replaces the current settings with its contents.
+  exportSettings: Export
+  importSettings: Import
+  importConfirm: Import the settings from "$1"? The current settings will be replaced with the settings in the file ($2 registered pages).
+  importApply: Replace settings
+  importCancel: Cancel
+  importDone: Imported the settings.
+  importInvalid: The file could not be read as settings. Choose a file exported from Readable Chatter.
+  importUnsupportedVersion: This settings file was exported from a newer version of Readable Chatter. Update the extension and try again.
+  importFailed: Failed to import the settings. Try again.

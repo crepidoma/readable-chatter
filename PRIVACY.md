@@ -19,6 +19,8 @@ Readable Chatter(以下「本拡張機能」)が扱う情報と、その扱い�
 
 情報は、利用者のブラウザーの中(`chrome.storage.local`)にだけ保存します。Chrome の同期の機能は使いません。
 
+利用者が設定ページで設定をエクスポートすると、上の情報を JSON ファイルとして利用者のコンピューターに保存します。ファイルをほかの人に渡すかどうかは、利用者が決めます。インポートでは、利用者が選んだファイルを読み込み、今の設定を置き換えます。
+
 ### 送信と共有
 
 本拡張機能は、外部のサーバーと通信しません。情報を開発者や第三者に送信、販売、共有しません。アクセス解析や広告の仕組みも使いません。
@@ -53,6 +55,8 @@ The orgs the user enables are managed by Chrome as permissions (host permissions
 ### Where the information is stored
 
 The information is stored only in the user's browser (`chrome.storage.local`). Chrome sync is not used.
+
+When the user exports the settings on the settings page, the information above is saved as a JSON file on the user's computer. The user decides whether to share the file with others. Importing reads the file the user chooses and replaces the current settings.
 
 ### Transmission and sharing
 
