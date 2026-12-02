@@ -9,9 +9,10 @@ export default defineConfig({
     name: '__MSG_extName__',
     description: '__MSG_extDescription__',
     default_locale: 'en',
+    // activeTab: ポップアップを開いたタブの URL を読み、組織や画面を登録するため。
     // scripting: 利用者が許可した組織にだけ content script を登録するため。
-    permissions: ['storage', 'scripting'],
-    // インストール時にはホスト権限を要求せず、利用者が組織ごとに許可する。
+    permissions: ['storage', 'activeTab', 'scripting'],
+    // インストール時にはホスト権限を要求せず、利用者が組織ごとにポップアップから許可する。
     optional_host_permissions: [LIGHTNING_HOSTS],
   },
   hooks: {

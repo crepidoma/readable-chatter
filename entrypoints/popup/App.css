@@ -1,0 +1,22 @@
+body {
+  width: 340px;
+}
+
+main {
+  gap: 12px;
+  padding: 12px 16px 16px;
+}
+
+.notice {
+  align-self: stretch;
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.page-header p {
+  font-size: 12px;
+}

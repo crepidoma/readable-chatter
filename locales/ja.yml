@@ -1,2 +1,46 @@
 extName: Readable Chatter
 extDescription: "Salesforce の Chatter を読みやすくします。長い投稿を自動で展開し、フィードを全幅で表示します。Salesforce 社とは関係のない非公式の拡張機能です。"
+common:
+  tweaksHeading: Chatter 画面の補正
+  autoExpand: 「投稿を展開」を自動でクリックする
+  hideSidebar: 右側の列を隠して、本文を全幅で表示する
+  kind:
+    group: グループ
+    topic: トピック
+    other: レコード
+popup:
+  openSalesforce: Salesforce の Lightning Experience の画面でポップアップを開くと、組織の有効化と画面の登録ができます。
+  orgDisabled: この組織($1)では無効です。
+  enableOrg: この組織で有効にする
+  enableOrgDenied: 権限が許可されなかったため、有効にできませんでした。
+  orgEnabled: 有効にしました。ページを再読み込みすると反映されます。
+  reload: 再読み込み
+  pageApplied: この画面には補正を適用しています。
+  pageNotApplied: この画面には補正を適用していません。
+  notRecordPage: レコードページではないため、この画面は登録できません。
+  allowAdd: この画面に適用する
+  allowRemove: この画面への適用をやめる
+  denyAdd: この画面を除外する
+  denyRemove: この画面の除外をやめる
+  openOptions: 設定を開く
+options:
+  title: 設定
+  orgsHeading: 有効にした組織
+  orgsDescription: 補正は、有効にした組織の画面だけに適用します。組織を有効にするには、その組織の画面で拡張機能のポップアップを開きます。
+  noOrgs: 有効にした組織はありません。
+  disableOrg: 無効にする
+  disableSelected: 選択した組織を無効にする($1 件)
+  scopeHeading: 適用する画面
+  scopeAllow: 登録した画面だけに適用する (ホワイトリスト)
+  scopeDeny: 登録した画面以外のすべてに適用する (ブラックリスト)
+  entriesHeading: 登録した画面
+  entriesDescription: 画面の登録と解除は、その画面で拡張機能のポップアップを開いて行います。
+  noEntries: 登録した画面はありません。
+  columnName: 名前
+  columnKind: 種類
+  columnOrg: 組織
+  selectAll: すべて選択
+  selectEntry: $1 を選択
+  open: 開く
+  remove: 解除
+  removeSelected: 選択した画面の登録を解除する($1 件)

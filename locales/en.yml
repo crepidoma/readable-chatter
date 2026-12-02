@@ -1,2 +1,46 @@
 extName: Readable Chatter
 extDescription: "Makes Salesforce Chatter easier to read by expanding long posts and widening the feed. Unofficial, not affiliated with Salesforce."
+common:
+  tweaksHeading: Chatter page tweaks
+  autoExpand: Automatically click "Expand Post"
+  hideSidebar: Hide the right column and show posts at full width
+  kind:
+    group: Group
+    topic: Topic
+    other: Record
+popup:
+  openSalesforce: Open this popup on a Salesforce Lightning Experience page to enable the org and register pages.
+  orgDisabled: Disabled for this org ($1).
+  enableOrg: Enable for this org
+  enableOrgDenied: The permission was not granted, so the org was not enabled.
+  orgEnabled: Enabled. Reload the page to apply the changes.
+  reload: Reload
+  pageApplied: The tweaks are applied to this page.
+  pageNotApplied: The tweaks are not applied to this page.
+  notRecordPage: This page is not a record page, so it cannot be registered.
+  allowAdd: Apply to this page
+  allowRemove: Stop applying to this page
+  denyAdd: Exclude this page
+  denyRemove: Stop excluding this page
+  openOptions: Open settings
+options:
+  title: Settings
+  orgsHeading: Enabled orgs
+  orgsDescription: The tweaks apply only to pages of enabled orgs. To enable an org, open the extension popup on a page of that org.
+  noOrgs: No orgs are enabled.
+  disableOrg: Disable
+  disableSelected: Disable selected orgs ($1)
+  scopeHeading: Pages to apply to
+  scopeAllow: Only registered pages (allowlist)
+  scopeDeny: All pages except registered ones (blocklist)
+  entriesHeading: Registered pages
+  entriesDescription: To register or unregister a page, open the extension popup on that page.
+  noEntries: No pages are registered.
+  columnName: Name
+  columnKind: Type
+  columnOrg: Org
+  selectAll: Select all
+  selectEntry: Select $1
+  open: Open
+  remove: Remove
+  removeSelected: Unregister selected pages ($1)
