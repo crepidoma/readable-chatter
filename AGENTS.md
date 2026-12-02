@@ -54,6 +54,7 @@ content script は 2 つとも `registration: 'runtime'` で、マニフェス�
 - 画面遷移ではページを読み込み直さない(Navigation API の `navigate` イベントの `destination.sameDocument` が true)。`navigate` イベントは URL が切り替わる前に発火するので、`location.href` ではなく `event.destination.url` を使う。WXT の `wxt:locationchange` は、ダウンロードのリンクのようにページが切り替わらない移動でも発火するので使わない。
 - URL が変わった時点では、移動前の画面がまだ `.active` のまま。補正する画面は、フィードの要素のクラス `qe-subject-id-<18 桁の ID>` で特定する(`utils/record-url.ts` の `feedSelectorForRecord`)。
 - グループとトピックのレコードページは、どちらも `.row-main` の中に `.region-main` と `.region-sidebar-right` を並べる構成。
+- カスタムオブジェクトなどのレコードページも同じ構成で、フィードが右側の列の「Chatter」タブにあることがある。フィードは、タブを開くまで DOM にない。
 - 「投稿を展開」は `a.cuf-more`。省略していない投稿とコメントのリンクには `.hidden` が付く。全文はクリックするまで DOM にないので、CSS だけでは展開できない。
 - 展開すると Chatter は投稿の本文(`.cuf-body`)に `focus()` を呼び、その位置までスクロールする。複数のタスクに分けて呼ぶので、スクロールした後に位置を戻す方法では戻しきれない。フォーカスが移ると、利用者が入力中の欄からも外れる。そのため main world で `focus()` を置き換えて、自動展開した直後の本文への `focus()` を呼ばないようにしている。
 - Lightning は LWC の synthetic shadow で DOM の API を書き換えている。ページの JavaScript(main world)から `querySelector` で探すと、shadow の中の要素が見つからないことがある。content script(isolated world)からは、書き換えられていない DOM の API で通常どおり探せる。

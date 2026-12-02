@@ -6,6 +6,11 @@ const ACTIVE_PAGE_SELECTOR = '.oneContent.active';
 
 // style.css で、この属性を付けた画面の右側の列を隠す。
 const HIDE_SIDEBAR_ATTRIBUTE = 'data-readable-chatter-hide-sidebar';
+// style.css で隠す右側の列。
+const SIDEBAR_SELECTOR = '.row-main > .region-sidebar-right';
+// 取引先などのレコードページでは、フィードが右側の列(「Chatter」タブ)にあることがある。
+// その画面で右側の列を隠すとフィードも見えなくなるので、右側の列は隠さない。
+const FEED_IN_SIDEBAR_SELECTOR = `${SIDEBAR_SELECTOR} .cuf-feed`;
 
 // Chatter は長い投稿を省略して描画し、「投稿を展開」のクリックで全文を描き直す。
 // 全文は DOM にないので CSS では表示できず、リンクをクリックする必要がある。
@@ -54,16 +59,15 @@ export function createPageTweaker(): PageTweaker {
   const sync = () => {
     frameRequested = false;
     const pages = tweaks.autoExpand || tweaks.hideSidebar ? targetPages() : [];
+    const sidebarPages = tweaks.hideSidebar ? pages.filter((page) => page.querySelector(FEED_IN_SIDEBAR_SELECTOR) === null) : [];
 
     for (const page of document.querySelectorAll(`[${HIDE_SIDEBAR_ATTRIBUTE}]`)) {
-      if (!tweaks.hideSidebar || !pages.includes(page)) {
+      if (!sidebarPages.includes(page)) {
         page.removeAttribute(HIDE_SIDEBAR_ATTRIBUTE);
       }
     }
-    if (tweaks.hideSidebar) {
-      for (const page of pages) {
-        page.setAttribute(HIDE_SIDEBAR_ATTRIBUTE, '');
-      }
+    for (const page of sidebarPages) {
+      page.setAttribute(HIDE_SIDEBAR_ATTRIBUTE, '');
     }
 
     if (tweaks.autoExpand) {
