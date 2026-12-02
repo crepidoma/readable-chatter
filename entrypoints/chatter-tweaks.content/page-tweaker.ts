@@ -20,6 +20,11 @@ export type PageTweaks = {
 };
 
 export type PageTweaker = {
+  /**
+   * URL が変わるときに、update より前に呼ぶ。
+   * @param leavingUntweakedPage 移動前の画面が、補正しない画面かどうか。
+   */
+  beforeNavigate(leavingUntweakedPage: boolean): void;
   update(tweaks: PageTweaks): void;
   dispose(): void;
 };
@@ -29,10 +34,18 @@ export function createPageTweaker(): PageTweaker {
   // クリックしても描き直されずにリンクが残った場合に、同じリンクを何度もクリックしないようにする。
   const clicked = new WeakSet<Element>();
   let frameRequested = false;
+  // レコードページ以外の画面は .active で特定するが、URL が変わった時点では、まだ移動前の画面が .active のまま。
+  // 補正しない画面から移動するときは、移動前の画面を補正してしまわないように、.active でなくなるまで対象から外す。
+  let leavingPages = new Set<Element>();
 
   const targetPages = (): Element[] => {
     if (tweaks.recordId === undefined) {
-      return [...document.querySelectorAll(ACTIVE_PAGE_SELECTOR)];
+      for (const page of leavingPages) {
+        if (!page.matches(ACTIVE_PAGE_SELECTOR)) {
+          leavingPages.delete(page);
+        }
+      }
+      return [...document.querySelectorAll(ACTIVE_PAGE_SELECTOR)].filter((page) => !leavingPages.has(page));
     }
     const feedSelector = feedSelectorForRecord(tweaks.recordId);
     return [...document.querySelectorAll(PAGE_SELECTOR)].filter((page) => page.querySelector(feedSelector) !== null);
@@ -77,6 +90,9 @@ export function createPageTweaker(): PageTweaker {
   });
 
   return {
+    beforeNavigate(leavingUntweakedPage) {
+      leavingPages = new Set(leavingUntweakedPage ? document.querySelectorAll(ACTIVE_PAGE_SELECTOR) : []);
+    },
     update(next) {
       tweaks = next;
       observer.disconnect();

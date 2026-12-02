@@ -28,6 +28,7 @@ export default defineContentScript({
     // このイベントは Navigation API の navigate イベントから、URL が切り替わる前に発火する。
     // その時点の location.href は遷移前の URL なので、イベントが持つ遷移後の URL を使う。
     ctx.addEventListener(window, 'wxt:locationchange', (event) => {
+      tweaker.beforeNavigate(!isPageInScope(currentUrl, scope));
       currentUrl = event.newUrl.href;
       apply();
     });
