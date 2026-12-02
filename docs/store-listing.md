@@ -82,7 +82,7 @@ Makes Chatter feeds in Salesforce Lightning Experience easier to read by automat
 
 ### プライバシーポリシー
 
-公開した GitHub のリポジトリの [PRIVACY.md](../PRIVACY.md) の URL を入力する。
+https://github.com/crepidoma/readable-chatter/blob/main/PRIVACY.md を入力する(リポジトリの [PRIVACY.md](../PRIVACY.md))。
 ストアの [User Data FAQ](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq) では、利用者の情報を扱う拡張機能は、端末の中にだけ保存する場合もポリシーを公開する必要がある。
 
 ## テスト手順

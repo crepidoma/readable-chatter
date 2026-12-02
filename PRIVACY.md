@@ -35,7 +35,7 @@ Salesforce の画面では、「投稿を展開」のクリックと右側の列
 
 ### お問い合わせ
 
-このリポジトリの Issues でお問い合わせください。
+GitHub のリポジトリの Issues(https://github.com/crepidoma/readable-chatter/issues)でお問い合わせください。
 
 ## English
 
@@ -70,4 +70,4 @@ Any changes to this policy will be made by updating this file.
 
 ### Contact
 
-Please contact us through the Issues of this repository.
+Please contact us through the GitHub repository's Issues (https://github.com/crepidoma/readable-chatter/issues).
