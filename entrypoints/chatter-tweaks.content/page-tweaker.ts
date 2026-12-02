@@ -76,9 +76,14 @@ export function createPageTweaker(): PageTweaker {
         for (const link of page.querySelectorAll<HTMLAnchorElement>(MORE_LINK_SELECTOR)) {
           if (!clicked.has(link)) {
             clicked.add(link);
-            // 展開した後に Chatter が投稿へフォーカスを移さないように、chatter-focus.content.ts に伝える。
-            document.documentElement.setAttribute(AUTO_EXPANDED_AT_ATTRIBUTE, String(Date.now()));
-            link.click();
+            // Chatter がクリックの処理の中で投稿へフォーカスを移さないように、chatter-focus.content.ts に伝える。
+            // click() はページのクリックの処理を同期的に実行するので、戻ったら属性を外す。
+            document.documentElement.setAttribute(AUTO_EXPANDING_ATTRIBUTE, '');
+            try {
+              link.click();
+            } finally {
+              document.documentElement.removeAttribute(AUTO_EXPANDING_ATTRIBUTE);
+            }
           }
         }
       }

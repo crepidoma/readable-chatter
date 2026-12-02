@@ -1,7 +1,7 @@
-// Chatter は「投稿を展開」で全文を描き直した後に、その投稿へフォーカスを移してスクロールする。
+// Chatter は「投稿を展開」のクリックを処理する中で、その投稿の本文へフォーカスを移し、その位置までスクロールする。
 // 自動展開でもフォーカスが移るので、最後に展開した投稿の位置までスクロールし、利用者が入力中の欄からもフォーカスが外れる。
-// スクロールした後に位置を戻す方法では、Chatter が複数のタスクに分けてフォーカスを移すため戻しきれない。
-// そこで、自動展開した直後に投稿へ移すフォーカスは、移さないようにする。自動展開は利用者の操作ではないため。
+// そこで、自動展開のクリックを処理している間は、本文へフォーカスを移さないようにする。自動展開は利用者の操作ではないため。
+// 利用者が自分で展開したときは、これまでどおりフォーカスが移る。
 // ページのスクリプトが呼ぶ focus() を置き換えるため、main world で、ページのスクリプトより前に実行する。
 export default defineContentScript({
   matches: ['https://*.lightning.force.com/*'],
@@ -12,13 +12,8 @@ export default defineContentScript({
   main() {
     const originalFocus = HTMLElement.prototype.focus;
 
-    const isJustAutoExpanded = () => {
-      const expandedAt = Number(document.documentElement.getAttribute(AUTO_EXPANDED_AT_ATTRIBUTE));
-      return expandedAt > 0 && Date.now() - expandedAt <= FOCUS_AFTER_EXPAND_MS;
-    };
-
     HTMLElement.prototype.focus = function focus(this: HTMLElement, options?: FocusOptions) {
-      if (isJustAutoExpanded() && this.matches(EXPANDED_BODY_SELECTOR)) {
+      if (document.documentElement.hasAttribute(AUTO_EXPANDING_ATTRIBUTE) && this.matches(EXPANDED_BODY_SELECTOR)) {
         return;
       }
       originalFocus.call(this, options);
