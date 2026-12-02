@@ -1,7 +1,7 @@
 // Chatter は「投稿を展開」で全文を描き直した後に、その投稿へフォーカスを移してスクロールする。
-// 画面を開いた直後に自動展開すると、最後に展開した投稿の位置までスクロールしてしまう。
+// 自動展開でもフォーカスが移るので、最後に展開した投稿の位置までスクロールし、利用者が入力中の欄からもフォーカスが外れる。
 // スクロールした後に位置を戻す方法では、Chatter が複数のタスクに分けてフォーカスを移すため戻しきれない。
-// そこで、自動展開した直後に投稿へ移るフォーカスだけ、スクロールしないようにする。
+// そこで、自動展開した直後に投稿へ移すフォーカスは、移さないようにする。自動展開は利用者の操作ではないため。
 // ページのスクリプトが呼ぶ focus() を置き換えるため、main world で、ページのスクリプトより前に実行する。
 export default defineContentScript({
   matches: ['https://*.lightning.force.com/*'],
@@ -19,7 +19,6 @@ export default defineContentScript({
 
     HTMLElement.prototype.focus = function focus(this: HTMLElement, options?: FocusOptions) {
       if (isJustAutoExpanded() && this.matches(EXPANDED_BODY_SELECTOR)) {
-        originalFocus.call(this, { ...options, preventScroll: true });
         return;
       }
       originalFocus.call(this, options);

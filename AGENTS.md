@@ -35,7 +35,7 @@ Node.js 24 以降と pnpm を使う。
 | --- | --- |
 | `entrypoints/background.ts` | 許可された組織にだけ content script を登録する(`browser.scripting.registerContentScripts`) |
 | `entrypoints/chatter-tweaks.content/` | 投稿の自動展開と右側の列の非表示を行う content script(isolated world) |
-| `entrypoints/chatter-focus.content.ts` | 自動展開した後のフォーカスでスクロールしないようにする content script(main world) |
+| `entrypoints/chatter-focus.content.ts` | 自動展開した後に Chatter が投稿へフォーカスを移さないようにする content script(main world) |
 | `entrypoints/popup/` | ポップアップ。今開いている画面に関する操作だけを置く |
 | `entrypoints/options/` | 設定ページ。有効にした組織と登録した画面の一覧を管理する |
 | `utils/` | URL の判定などの純粋な処理と、設定の保存(`vault.ts`) |
@@ -55,7 +55,7 @@ content script は 2 つとも `registration: 'runtime'` で、マニフェス�
 - URL が変わった時点では、移動前の画面がまだ `.active` のまま。補正する画面は、フィードの要素のクラス `qe-subject-id-<18 桁の ID>` で特定する(`utils/record-url.ts` の `feedSelectorForRecord`)。
 - グループとトピックのレコードページは、どちらも `.row-main` の中に `.region-main` と `.region-sidebar-right` を並べる構成。
 - 「投稿を展開」は `a.cuf-more`。省略していない投稿とコメントのリンクには `.hidden` が付く。全文はクリックするまで DOM にないので、CSS だけでは展開できない。
-- 展開すると Chatter は投稿の本文(`.cuf-body`)に `focus()` を呼び、その位置までスクロールする。複数のタスクに分けて呼ぶので、スクロールした後に位置を戻す方法では戻しきれない。そのため main world で `focus()` を置き換えて、`preventScroll` を付けている。
+- 展開すると Chatter は投稿の本文(`.cuf-body`)に `focus()` を呼び、その位置までスクロールする。複数のタスクに分けて呼ぶので、スクロールした後に位置を戻す方法では戻しきれない。フォーカスが移ると、利用者が入力中の欄からも外れる。そのため main world で `focus()` を置き換えて、自動展開した直後の本文への `focus()` を呼ばないようにしている。
 - Lightning は LWC の synthetic shadow で DOM の API を書き換えている。ページの JavaScript(main world)から `querySelector` で探すと、shadow の中の要素が見つからないことがある。content script(isolated world)からは、書き換えられていない DOM の API で通常どおり探せる。
 - Lightning のタブのタイトルは「<レコード名> | <オブジェクト名> | Salesforce」の形。グループの画面だけは「<レコード名> | Salesforce」になる。
 

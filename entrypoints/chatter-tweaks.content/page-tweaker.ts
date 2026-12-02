@@ -71,7 +71,7 @@ export function createPageTweaker(): PageTweaker {
         for (const link of page.querySelectorAll<HTMLAnchorElement>(MORE_LINK_SELECTOR)) {
           if (!clicked.has(link)) {
             clicked.add(link);
-            // 展開した後のフォーカスでスクロールしないように、chatter-focus.content.ts に伝える。
+            // 展開した後に Chatter が投稿へフォーカスを移さないように、chatter-focus.content.ts に伝える。
             document.documentElement.setAttribute(AUTO_EXPANDED_AT_ATTRIBUTE, String(Date.now()));
             link.click();
           }
