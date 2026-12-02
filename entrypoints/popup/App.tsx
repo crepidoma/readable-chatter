@@ -61,7 +61,7 @@ function PageSection({ tab, url, scope }: PageSectionProps) {
   const host = new URL(url).hostname;
   const listedEntry = findListedEntry(url, scope.entries);
   const listed = listedEntry !== undefined;
-  const applied = isPageInScope(url, scope);
+  const inScope = isPageInScope(url, scope);
 
   const toggle = () => {
     if (recordId === undefined) {
@@ -78,7 +78,7 @@ function PageSection({ tab, url, scope }: PageSectionProps) {
 
   return (
     <section className="stack">
-      <p>{i18n.t(applied ? 'popup.pageApplied' : 'popup.pageNotApplied')}</p>
+      <p>{i18n.t(inScope ? 'popup.pageInScope' : 'popup.pageOutOfScope')}</p>
       {recordId === undefined ? (
         <p className="hint">{i18n.t('popup.notRecordPage')}</p>
       ) : (

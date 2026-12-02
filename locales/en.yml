@@ -17,8 +17,8 @@ popup:
   enableOrgDenied: The permission was not granted, so the org was not enabled.
   orgEnabled: Enabled. Reload the page to apply the changes.
   reload: Reload
-  pageApplied: The tweaks are applied to this page.
-  pageNotApplied: The tweaks are not applied to this page.
+  pageInScope: This page is a target of the tweaks.
+  pageOutOfScope: This page is not a target of the tweaks.
   notRecordPage: This page is not a record page, so it cannot be registered.
   allowAdd: Apply to this page
   allowRemove: Stop applying to this page
