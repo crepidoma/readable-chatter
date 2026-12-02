@@ -5,9 +5,12 @@ import {
   extractRecordId,
   feedSelectorForRecord,
   hostOfOriginPattern,
+  isLightningHost,
   isLightningOriginPattern,
+  isRecordId,
   isSameRecordId,
   lightningOriginPattern,
+  originPatternForHost,
   recordKind,
   recordPageUrl,
 } from './record-url.ts';
@@ -49,6 +52,38 @@ describe('isLightningOriginPattern', () => {
 describe('hostOfOriginPattern', () => {
   it('ホスト権限のパターンからホスト名を取り出す', () => {
     assert.equal(hostOfOriginPattern('https://example.lightning.force.com/*'), 'example.lightning.force.com');
+  });
+});
+
+describe('isLightningHost', () => {
+  it('本番組織と sandbox の Lightning のホスト名を受け付ける', () => {
+    assert.equal(isLightningHost('example.lightning.force.com'), true);
+    assert.equal(isLightningHost('example--dev.sandbox.lightning.force.com'), true);
+  });
+
+  it('Lightning 以外のホスト名は受け付けない', () => {
+    assert.equal(isLightningHost('example.my.salesforce.com'), false);
+    assert.equal(isLightningHost('lightning.force.com.example.com'), false);
+    assert.equal(isLightningHost('https://example.lightning.force.com'), false);
+  });
+});
+
+describe('isRecordId', () => {
+  it('15 桁と 18 桁の英数字を受け付ける', () => {
+    assert.equal(isRecordId('0F9000000000001'), true);
+    assert.equal(isRecordId('0F9000000000001AAA'), true);
+  });
+
+  it('桁数が違うものや英数字以外を含むものは受け付けない', () => {
+    assert.equal(isRecordId('0F900000000001'), false);
+    assert.equal(isRecordId('0F9000000000001AA'), false);
+    assert.equal(isRecordId('0F9000000000001-AA'), false);
+  });
+});
+
+describe('originPatternForHost', () => {
+  it('ホスト名から、その組織のホスト権限のパターンを作る', () => {
+    assert.equal(originPatternForHost('example.lightning.force.com'), 'https://example.lightning.force.com/*');
   });
 });
 

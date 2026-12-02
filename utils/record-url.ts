@@ -6,6 +6,8 @@ const LIGHTNING_HOST = /^[a-z0-9-]+(\.[a-z0-9-]+)*\.lightning\.force\.com$/i;
 // ID は大文字と小文字を区別する 15 桁か、それに 3 桁のチェックサムを付けた 18 桁。
 const RECORD_PATH = /^\/lightning\/r\/(?:[A-Za-z0-9_]+\/)?([A-Za-z0-9]{15}(?:[A-Za-z0-9]{3})?)(?:\/|$)/;
 
+const RECORD_ID = /^[A-Za-z0-9]{15}(?:[A-Za-z0-9]{3})?$/;
+
 // ホスト権限のパターンのうち、1 つの組織のすべてのパスを指すもの(`https://<host>/*`)。
 const ORIGIN_PATTERN = /^https:\/\/([^/*]+)\/\*$/;
 
@@ -17,13 +19,28 @@ const parseUrl = (url: string): URL | undefined => {
   }
 };
 
+/** Lightning Experience のホスト名かを判定する。 */
+export function isLightningHost(host: string): boolean {
+  return LIGHTNING_HOST.test(host);
+}
+
+/** 15 桁か 18 桁のレコード ID の形かを判定する。 */
+export function isRecordId(id: string): boolean {
+  return RECORD_ID.test(id);
+}
+
+/** 組織のホスト名から、その組織のホスト権限のパターン(`https://<host>/*`)を作る。 */
+export function originPatternForHost(host: string): string {
+  return `https://${host}/*`;
+}
+
 /** Lightning Experience の画面の URL なら、その組織のホスト権限のパターン(`https://<host>/*`)を返す。 */
 export function lightningOriginPattern(url: string): string | undefined {
   const parsed = parseUrl(url);
   if (parsed?.protocol !== 'https:' || !LIGHTNING_HOST.test(parsed.hostname)) {
     return undefined;
   }
-  return `https://${parsed.hostname}/*`;
+  return originPatternForHost(parsed.hostname);
 }
 
 /** 組織のホスト権限のパターン(`https://<host>/*`)のうち、Lightning Experience のものかを判定する。 */
