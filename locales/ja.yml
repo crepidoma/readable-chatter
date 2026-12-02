@@ -1,6 +1,8 @@
 extName: Readable Chatter
 extDescription: "Salesforce の Chatter を読みやすくします。長い投稿を自動で展開し、フィードを全幅で表示します。Salesforce 社とは関係のない非公式の拡張機能です。"
 common:
+  # ポップアップと設定ページの <html lang> に入れる、この文言の言語。
+  lang: ja
   tweaksHeading: Chatter 画面の補正
   autoExpand: 「投稿を展開」を自動でクリックする
   hideSidebar: 右側の列を隠して、本文を全幅で表示する

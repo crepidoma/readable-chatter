@@ -1,6 +1,8 @@
 extName: Readable Chatter
 extDescription: "Makes Salesforce Chatter easier to read by expanding long posts and widening the feed. Unofficial, not affiliated with Salesforce."
 common:
+  # ポップアップと設定ページの <html lang> に入れる、この文言の言語。
+  lang: en
   tweaksHeading: Chatter page tweaks
   autoExpand: Automatically click "Expand Post"
   hideSidebar: Hide the right column and show posts at full width
